@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5eb">
+  <meta name="description" content="Маленький уголок интернета, сделанный с любовью для Агаты.">
+  <title>for Agata ♡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pink: #f8dce8;
+      --cream: #fff5eb;
+      --lilac: #e8ddf8;
+      --rose: #e6bfd0;
+      --ink: #705464;
+      --muted: #9a7f8d;
+      --white: #fff;
+      --shadow: 0 18px 50px #8e64781c;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 12%, #fff8f2 0 7%, transparent 36%),
+        radial-gradient(ellipse at 90% 33%, #f5eafa 0 5%, transparent 31%),
+        var(--cream);
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+    }
+
+    .topbar nav { max-width: 74%; overflow-x: auto; flex-wrap: nowrap; padding: 4px 2px 8px; }
+    .topbar nav a { white-space: nowrap; }
+
+    .brand {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 18px; }
+    nav a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: #b36689; }
+
+    .hero {
+      min-height: min(700px, 85vh);
+      display: grid;
+      place-items: center;
+      padding: 52px 0 76px;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 0 0 36px 36px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      z-index: -1;
+      inset: 34px 0 44px;
+      width: 100%;
+      height: calc(100% - 78px);
+      border-radius: 32px;
+      object-fit: cover;
+      opacity: .23;
+      filter: blur(1px) saturate(.72);
+    }
+
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "♡";
+      color: #d998b7;
+      opacity: .62;
+      font-size: clamp(5rem, 11vw, 9rem);
+      transform: rotate(-15deg);
+    }
+
+    .hero::before { top: 17%; left: 7%; }
+    .hero::after { right: 8%; bottom: 14%; font-size: clamp(3rem, 7vw, 6rem); transform: rotate(12deg); }
+
+    .eyebrow {
+      color: #b87998;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 4px;
+      color: #805d70;
+      font: 400 clamp(4.5rem, 12vw, 9rem)/1.08 var(--serif);
+      letter-spacing: -.06em;
+    }
+
+    .hero-tagline { margin: 12px 0 28px; color: var(--muted); font: italic 1.12rem var(--serif); }
+    .hero-copy { max-width: 460px; margin-inline: auto; }
+    .hero-inner { padding: clamp(22px, 5vw, 44px); border: 1px solid #fff9; border-radius: 28px; background: #fffaf0db; backdrop-filter: blur(8px); }
+
+    .button, .soft-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 1px solid #dcb4c7;
+      border-radius: 999px;
+      background: #fffaf7;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button { background: #d99ab5; border-color: #d99ab5; color: white; box-shadow: 0 10px 24px #d99ab544; }
+    .button:hover, .soft-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px #8e647822; }
+
+    .section { padding: 74px 0; scroll-margin-top: 24px; }
+    .section-heading { max-width: 660px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin: 5px 0 10px; font: 400 clamp(2.4rem, 6vw, 4rem)/1.1 var(--serif); }
+    .section-heading p { color: var(--muted); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .polaroid {
+      grid-column: span 4;
+      padding: 11px 11px 18px;
+      border: 1px solid #f0dfdf;
+      border-radius: 5px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .polaroid:hover { z-index: 1; transform: rotate(0) translateY(-5px); box-shadow: 0 24px 55px #8e64782c; }
+    .polaroid img { width: 100%; height: 300px; border-radius: 3px; object-fit: cover; background: var(--pink); }
+    .polaroid h3 { margin: 14px 5px 4px; font: 400 1.35rem var(--serif); }
+    .polaroid p { margin: 0 5px; color: var(--muted); font-size: .9rem; }
+    .polaroid .sticker { display: inline-block; margin: 8px 5px 0; color: #b66f8d; font-size: .78rem; }
+    .wide { grid-column: span 8; }
+    .wide img { height: 360px; }
+    .dark-card { background: #20233c; border-color: #343551; color: #fff1f7; }
+    .dark-card p, .dark-card .sticker { color: #e2c6d5; }
+    .lavender-card { background: #f0eafa; }
+    .warm-card { background: #fff0e8; }
+    .category-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: -12px 0 28px; }
+    .category-button[aria-pressed="true"], .tab-button[aria-pressed="true"] { background: #d99ab5; border-color: #d99ab5; color: white; }
+    .polaroid img { cursor: zoom-in; }
+    .polaroid[hidden] { display: none; }
+
+    .story {
+      max-width: 760px;
+      margin: auto;
+      padding-left: 35px;
+      border-left: 1px dashed #dbaec2;
+    }
+
+    .chapter { position: relative; margin-bottom: 28px; padding: 2px 0 6px 22px; }
+    .chapter::before {
+      position: absolute;
+      top: 4px;
+      left: -45px;
+      width: 25px;
+      height: 25px;
+      border: 1px solid #dca9bf;
+      border-radius: 50%;
+      background: var(--cream);
+      color: #c57498;
+      content: "♡";
+      line-height: 23px;
+      text-align: center;
+    }
+
+    .chapter h3 { margin-bottom: 5px; font: 400 1.45rem var(--serif); }
+    .chapter p { margin-bottom: 0; color: var(--muted); }
+
+    .compliment-box {
+      max-width: 640px;
+      margin: auto;
+      padding: 35px;
+      border: 1px solid #f0d7e2;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff 0%, #fff4f8 100%);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .compliment-mark { color: #d28eac; font-size: 2rem; }
+    #compliment { min-height: 3.2em; margin: 8px auto 22px; font: 400 clamp(1.3rem, 3vw, 1.8rem)/1.45 var(--serif); }
+
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .fact {
+      padding: 24px;
+      border: 1px solid #f0e2e8;
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .fact-number { color: #c284a0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; }
+    .fact h3 { margin: 5px 0; font: 400 1.4rem var(--serif); }
+    .fact p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .letter-wrap { max-width: 700px; margin: auto; text-align: center; }
+    .envelope { margin: 0 auto 20px; font-size: clamp(5rem, 12vw, 8rem); line-height: 1.2; filter: drop-shadow(0 10px 12px #9f718327); }
+
+    .letter {
+      margin-top: 24px;
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid #eed9e2;
+      border-radius: 8px;
+      background: #fffdf9;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .letter h3 { text-align: center; font: 400 2rem var(--serif); }
+    .signature { margin: 25px 0 0; color: #b66f8d; font: italic 1.4rem var(--serif); text-align: right; }
+    .hug-area { margin-top: 32px; text-align: center; }
+    .hug-stage { position: relative; min-height: 72px; }
+    .heart-pop { position: absolute; left: 50%; top: 10px; color: #d7799f; font-size: 1.5rem; pointer-events: none; animation: float-away 1.5s ease-out forwards; }
+    @keyframes float-away { to { transform: translate(var(--drift), -85px) rotate(25deg); opacity: 0; } }
+
+    .section-tint { background: linear-gradient(135deg, #f8e7f0a8, #fff5eb00 70%); }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .feature-card, .memory-card, .reason-card, .universe-card {
+      padding: 22px;
+      border: 1px solid #f0dfdf;
+      border-radius: 18px;
+      background: #fffaf7;
+      box-shadow: 0 10px 28px #8e647812;
+    }
+    .feature-card h3, .universe-card h3 { margin-bottom: 8px; font: 400 1.4rem var(--serif); }
+    .feature-card p, .universe-card p { color: var(--muted); }
+    .memory-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .memory-card { min-height: 190px; text-align: left; cursor: pointer; transition: transform .2s ease; }
+    .memory-card:hover { transform: translateY(-3px); }
+    .memory-card .memory-date { color: #b87998; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+    .memory-card h3 { margin: 8px 0; font: 400 1.35rem var(--serif); }
+    .memory-card .memory-back { display: none; color: var(--muted); }
+    .memory-card.flipped .memory-front { display: none; }
+    .memory-card.flipped .memory-back { display: block; }
+    .memory-note { color: var(--muted); font-size: .9rem; }
+    .empty-note { padding: 18px; border: 1px dashed #dcb4c7; border-radius: 14px; color: var(--muted); text-align: center; }
+    .track-list { display: grid; gap: 12px; }
+    .track { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 16px; border-radius: 14px; background: #fff; }
+    .track small { display: block; color: var(--muted); }
+    .reason-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .reason-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .reason-card { padding: 15px; color: var(--ink); font: 1rem/1.5 var(--serif); }
+    .reason-card span { display: block; margin-bottom: 5px; color: #b87998; font: 700 .7rem var(--sans); letter-spacing: .1em; }
+    .question-card { max-width: 720px; margin: auto; text-align: center; }
+    .question-card blockquote { margin: 8px 0 20px; font: 400 clamp(1.4rem, 3vw, 2rem)/1.4 var(--serif); }
+    .inline-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+    input, select, textarea {
+      min-height: 46px;
+      padding: 10px 13px;
+      border: 1px solid #dfc3d0;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea { width: 100%; min-height: 90px; resize: vertical; }
+    .answer-status, .status-message { min-height: 1.6em; margin: 10px 0 0; color: #9a6c84; }
+    .joke-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .joke-chip { padding: 8px 13px; border: 1px dashed #dcb4c7; border-radius: 999px; background: #fff; }
+    .date-list { display: grid; gap: 10px; }
+    .date-row { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px dashed #ead3de; }
+    .universe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .stat-line { height: 8px; margin: 8px 0 14px; overflow: hidden; border-radius: 99px; background: #f0e2e8; }
+    .stat-line span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e6bfd0, #b995d6); }
+    .association { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .association div { padding: 12px; border-radius: 12px; background: #fff; }
+    .association b { display: block; color: #b87998; font-size: .75rem; text-transform: uppercase; }
+    .open-when { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .open-note { width: 100%; min-height: 122px; border-radius: 18px; background: #fff; }
+    .open-note span { display: block; font-size: 1.7rem; }
+    .scratch-wrap { position: relative; max-width: 520px; height: 150px; margin: 18px auto; overflow: hidden; border: 1px solid #ead3de; border-radius: 18px; background: #fff; }
+    .scratch-message { display: grid; height: 100%; place-items: center; padding: 20px; color: #8d5f78; font: 1.35rem var(--serif); text-align: center; }
+    #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    #scratch-canvas[hidden] { display: none; }
+    .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gift-button { display: grid; min-height: 145px; place-content: center; gap: 5px; border-radius: 18px; font-size: 2rem; }
+    .gift-button small { font-size: .8rem; }
+    .gift-reveal { min-height: 1.6em; margin: 15px 0 0; color: #9a6c84; }
+    .quiz-options { display: grid; gap: 9px; max-width: 560px; margin: 0 auto 15px; }
+    .quiz-option { text-align: left; }
+    .quiz-option[aria-pressed="true"] { background: var(--lilac); border-color: #b995d6; }
+    .starscape { position: relative; min-height: 260px; overflow: hidden; border: 1px solid #3b3655; border-radius: 22px; background: radial-gradient(ellipse at 50% 110%, #634c77, #17162e 68%); }
+    .constellation-star { position: absolute; padding: 0; border: 0; background: transparent; color: #ffe4a8; font-size: 1.8rem; cursor: pointer; filter: drop-shadow(0 0 7px #ffe4a8aa); }
+    .constellation-star:hover { transform: scale(1.25); }
+    .constellation-status { min-height: 1.6em; color: #f6dfeb; text-align: center; }
+    .secret-panel { max-width: 540px; margin: 22px auto 0; }
+    .secret-content { margin-top: 18px; padding: 24px; border: 1px solid #ebd8e1; border-radius: 18px; background: #fff; text-align: center; }
+    .love-counter { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+    .counter-unit { min-width: 85px; padding: 12px; border-radius: 14px; background: #fff; }
+    .counter-unit strong { display: block; color: #9c6682; font: 1.8rem var(--serif); }
+    .memory-random { text-align: center; }
+    .gift-button.opened { transform: rotate(-4deg) scale(1.04); background: #f8e5ee; }
+    .dialog {
+      width: min(94vw, 1000px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 14px;
+      border: 1px solid #f2dce6;
+      border-radius: 20px;
+      background: #fffaf7;
+      box-shadow: 0 20px 70px #31203388;
+    }
+    .dialog::backdrop { background: #241a2cbb; backdrop-filter: blur(5px); }
+    .dialog img { max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 12px; object-fit: contain; }
+    .dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px 10px; }
+    .chapter { transition: background .2s ease; }
+    .chapter summary { cursor: pointer; list-style: none; }
+    .chapter summary::-webkit-details-marker { display: none; }
+    .chapter summary h3 { display: inline-block; }
+    .chapter[open] { padding-bottom: 16px; }
+    [hidden] { display: none !important; }
+    .fade-in { animation: fade-in .8s ease both; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .floating-heart { position: fixed; z-index: 99; pointer-events: none; color: #d7799f; animation: float-away 1.4s ease-out forwards; }
+    .footer-date { display: block; margin-top: 5px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .letter:not([hidden]) { animation: letter-open .65s cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+    @keyframes letter-open { from { opacity: 0; transform: perspective(800px) rotateX(-8deg) translateY(-10px); } to { opacity: 1; transform: perspective(800px) rotateX(0) translateY(0); } }
+    .category-button:focus-visible, .soft-button:focus-visible, .button:focus-visible { outline: 3px solid #ad79a0; outline-offset: 3px; }
+
+    footer { padding: 36px 0 48px; color: var(--muted); text-align: center; font-size: .88rem; }
+    footer span { color: #c77b9b; }
+
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; }
+      .topbar nav { max-width: 100%; }
+      .hero { min-height: 70vh; }
+      .polaroid, .wide { grid-column: span 6; }
+      .polaroid img, .wide img { height: 290px; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .section { padding: 54px 0; }
+      .gallery { gap: 14px; }
+      .polaroid, .wide { grid-column: 1 / -1; }
+      .polaroid { transform: none; }
+      .polaroid img, .wide img { height: 320px; }
+      .facts { grid-template-columns: 1fr; }
+      .feature-grid, .memory-list { grid-template-columns: 1fr; }
+      .reason-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .universe-grid { grid-template-columns: 1fr; }
+      .open-when, .gift-grid { grid-template-columns: 1fr; }
+      .association { grid-template-columns: 1fr 1fr; }
+      .compliment-box { padding: 26px 20px; }
+      .story { padding-left: 22px; }
+      .chapter { padding-left: 16px; }
+      .chapter::before { left: -35px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home">for Agata ♡</a>
+    <nav aria-label="Основная навигация">
+      <a href="#gallery">музей</a>
+      <a href="#story">наша история</a>
+      <a href="#memories">воспоминания</a>
+      <a href="#playlist">плейлист</a>
+      <a href="#reasons">100 причин</a>
+      <a href="#future">будущее</a>
+      <a href="#love">комплименты</a>
+      <a href="#interact">игры</a>
+      <a href="#universe">вселенная</a>
+      <a href="#facts">факты</a>
+      <a href="#letter">письмо</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <img class="hero-photo" src="assets/01-evening.jpeg" alt="" fetchpriority="high">
+      <div class="hero-inner fade-in">
+        <p class="eyebrow">♡ welcome to Agata's world ♡</p>
+        <h1>Agata</h1>
+        <p class="hero-tagline">someone who makes ordinary moments special</p>
+        <p class="hero-copy">Маленький уголок интернета, в котором собраны фотографии, воспоминания и слова — только для тебя.</p>
+        <a class="button" href="#letter">Открыть моё маленькое письмо <span aria-hidden="true">♡</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">01 — museum of Agata</p>
+          <h2>Фотоальбом</h2>
+          <p>Кадры, которые хочется пересматривать. У каждого — своё настроение и своя маленькая история.</p>
+        </div>
+        <div class="category-bar" aria-label="Категории фотографий">
+          <button class="soft-button category-button" type="button" data-filter="all" aria-pressed="true">Все кадры</button>
+          <button class="soft-button category-button" type="button" data-filter="night" aria-pressed="false">Ночные</button>
+          <button class="soft-button category-button" type="button" data-filter="selfie" aria-pressed="false">Селфи</button>
+          <button class="soft-button category-button" type="button" data-filter="details" aria-pressed="false">Детали</button>
+          <button class="soft-button category-button" type="button" data-filter="moments" aria-pressed="false">Моменты</button>
+        </div>
+        <div class="gallery">
+          <article class="polaroid" data-category="night" style="--tilt:-1.5deg">
+            <img src="assets/01-evening.jpeg" alt="Агата на вечерней улице в свете фонарей" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>the way you look at the world ♡</h3>
+            <p>Вечер, свет фонарей и ты. Даже обычный момент рядом с тобой становится кадром из фильма.</p>
+            <span class="sticker">✦ little film moment</span>
+          </article>
+          <article class="polaroid warm-card" data-category="selfie" style="--tilt:1deg">
+            <img src="assets/02-meow.jpeg" alt="Зеркальное селфи с фильтром кошачьих ушек" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>meow moment ฅ^•ﻌ•^ฅ</h3>
+            <p>Та самая милая и чуточку загадочная сторона, которую хочется сохранить.</p>
+            <span class="sticker">certified cutie moment</span>
+          </article>
+          <article class="polaroid dark-card" data-category="details" style="--tilt:-.8deg">
+            <img src="assets/03-eyes-blue.jpeg" alt="Крупный план глаз в синем освещении" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>your eyes ♡</h3>
+            <p>В них есть что-то особенное, что не передать обычным описанием.</p>
+            <span class="sticker">✧ little blue universe</span>
+          </article>
+          <article class="polaroid lavender-card" data-category="details" style="--tilt:1.2deg">
+            <img src="assets/04-eye-detail.jpeg" alt="Крупный план одного глаза" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>a tiny detail, a big beauty</h3>
+            <p>Иногда красота — в маленьких деталях. И этот взгляд заслужил отдельную страничку.</p>
+            <span class="sticker">♡ details matter</span>
+          </article>
+          <article class="polaroid" data-category="details" style="--tilt:-1deg">
+            <img src="assets/05-paw-mode.jpeg" alt="Чёрные носки с розовыми подушечками-лапками" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>paw mode activated 🐾</h3>
+            <p>Милые мелочи, которые делают тебя тобой. Эти лапки — музейный экспонат.</p>
+            <span class="sticker">paw approved</span>
+          </article>
+          <article class="polaroid dark-card" data-category="night" style="--tilt:1deg">
+            <img src="assets/06-night-memory.jpeg" alt="Тёмный ночной кадр" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>midnight memories</h3>
+            <p>Неидеально чёткий кадр, зато в нём остался целый кусочек ночи.</p>
+            <span class="sticker">✦ from the night diary</span>
+          </article>
+          <article class="polaroid dark-card wide" data-category="night">
+            <img src="assets/07-city-lights.jpeg" alt="Агата на фоне ночных огней города" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>city lights &amp; you</h3>
+            <p>Ночь, огни города и ты — момент, который невозможно повторить точно таким же.</p>
+            <span class="sticker">✧ a city-sized memory</span>
+          </article>
+          <article class="polaroid lavender-card wide" data-category="night">
+            <img src="assets/08-stairs.jpeg" alt="Светящиеся ступени в ночном интерьере" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>one of my favourite frames</h3>
+            <p>Будто сцена из клипа: свет, перспектива и настроение, которое хочется пересматривать.</p>
+            <span class="sticker">♪ cue the movie soundtrack</span>
+          </article>
+          <article class="polaroid warm-card" data-category="selfie" style="--tilt:-1.2deg">
+            <img src="assets/09-silly-side.jpeg" alt="Забавное селфи с поцелуем" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>the silly side of you</h3>
+            <p>В альбоме должно быть место смешным и неожиданным моментам тоже.</p>
+            <span class="sticker">WHAT IS THIS · HAHA</span>
+          </article>
+          <article class="polaroid" data-category="moments" style="--tilt:1deg">
+            <img src="assets/10-little-agata.jpeg" alt="Детская фотография Агаты с ярким рисунком на лице" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>little Agata ♡</h3>
+            <p>Однажды давно — и уже тогда со своей особенной историей.</p>
+            <span class="sticker">once upon a time...</span>
+          </article>
+          <article class="polaroid lavender-card" data-category="selfie" style="--tilt:-.8deg">
+            <img src="assets/11-just-being-you.jpeg" alt="Зеркальное селфи Агаты в повседневной одежде" loading="lazy" tabindex="0" role="button" aria-label="Открыть фотографию на весь экран">
+            <h3>just being you</h3>
+            <p>Просто ты, твой стиль и твоё настроение. Этого уже достаточно.</p>
+            <span class="sticker">you don't need to try to be special</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 — our little story</p>
+          <h2>Снова нашли друг друга</h2>
+          <p>История о случайном знакомстве, которое оказалось совсем не случайным.</p>
+        </div>
+        <div class="story">
+          <details class="chapter" open>
+            <summary><h3>Chapter 1 — начало</h3></summary>
+            <p>Всё началось больше года назад, в совершенно неожиданном месте — во флуде по игре «Зайчик». Тогда мы ещё не знали, что это знакомство станет таким важным.</p>
+          </details>
+          <details class="chapter">
+            <summary><h3>Chapter 2 — пауза</h3></summary>
+            <p>Флуд постепенно распался, общение прекратилось, и жизнь пошла дальше. Казалось, это останется одним из обычных интернет-знакомств.</p>
+          </details>
+          <details class="chapter">
+            <summary><h3>Chapter 3 — спустя год</h3></summary>
+            <p>Но примерно через год я, Егор, снова написал тебе. Иногда самое интересное начинается, когда совсем ничего особенного не ждёшь.</p>
+          </details>
+          <details class="chapter">
+            <summary><h3>Chapter 4 — тот самый вечер</h3></summary>
+            <p>За один вечер мы поняли, как легко нам вместе. Разговоры не хотелось заканчивать, и в обычных сообщениях появилось что-то новое.</p>
+          </details>
+          <details class="chapter">
+            <summary><h3>Chapter 5 — мы</h3></summary>
+            <p>Так мы начали встречаться. Случайное сообщение спустя год стало частью нашей настоящей истории.</p>
+          </details>
+        </div>
+        <p class="section-heading" style="margin-top:42px;font:italic 1.5rem var(--serif)">and this is only the beginning ♡</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="memories">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">our memories</p>
+          <h2>Маленькие воспоминания</h2>
+          <p>Нажми на карточку, чтобы перевернуть. Точные даты можно добавить позже — пока оставил только то, что известно из вашей истории. Новые записи существуют, пока открыта эта вкладка.</p>
+        </div>
+        <form class="inline-form" id="memory-form" style="margin-bottom:20px">
+          <label class="sr-only" for="memory-title">Название воспоминания</label>
+          <input id="memory-title" placeholder="Например, наша прогулка" maxlength="60" required>
+          <label class="sr-only" for="memory-date">Дата воспоминания</label>
+          <input id="memory-date" type="date" required>
+          <label class="sr-only" for="memory-detail">Короткая заметка</label>
+          <input id="memory-detail" placeholder="Короткая заметка" maxlength="180" required>
+          <button class="soft-button" type="submit">Добавить воспоминание</button>
+        </form>
+        <div class="memory-list" id="memory-list"></div>
+        <div class="memory-random" style="margin-top:24px">
+          <button class="soft-button" id="random-memory-button" type="button">Случайное воспоминание ♡</button>
+          <p class="status-message" id="random-memory-output" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playlist">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Agata's playlist</p>
+          <h2>Песни, которые напоминают о тебе</h2>
+          <p>Плейлист пока ждёт ваши песни — я не стал угадывать за вас. Добавь треки в массив <code>playlist</code> в конце файла.</p>
+        </div>
+        <div class="track-list" id="track-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="reasons">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">100 reasons</p>
+          <h2>100 причин, почему ты особенная</h2>
+          <p>И это только сто маленьких поводов — на самом деле их гораздо больше.</p>
+        </div>
+        <div class="reason-controls">
+          <button class="soft-button" id="show-reasons-button" type="button" aria-expanded="false">Показать все 100 ♡</button>
+          <button class="soft-button" id="one-reason-button" type="button">Одна случайная причина</button>
+        </div>
+        <p class="status-message" id="one-reason-output" aria-live="polite" style="text-align:center"></p>
+        <div class="reason-list" id="reason-list" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="future">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">our future</p>
+          <h2>Мечты, которые ещё впереди</h2>
+          <p>Не готовый маршрут, а чистая страница для ваших планов.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>✧ Новые места</h3><p>Выбрать место, куда вам обоим давно хотелось, и однажды устроить там маленькое приключение.</p></article>
+          <article class="feature-card"><h3>♡ Свои традиции</h3><p>Придумать что-то совсем своё: вечерний ритуал, смешную дату или способ поддержать друг друга.</p></article>
+          <article class="feature-card"><h3>☁ Обычные дни</h3><p>Собирать не только большие события, но и тихие хорошие моменты, из которых складывается близость.</p></article>
+          <article class="feature-card"><h3>✉ Дописать вместе</h3><p>Эти планы — лишь идеи. Самые важные мечты здесь можете выбрать только вы вдвоём.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="question">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">question of the day</p>
+          <h2>Вопрос дня</h2>
+          <p>Ответ никуда не отправляется — он останется в поле на этом устройстве, чтобы вы могли показать его друг другу.</p>
+        </div>
+        <div class="feature-card question-card">
+          <p class="eyebrow" id="question-date"></p>
+          <blockquote id="daily-question"></blockquote>
+          <form class="inline-form" id="question-form">
+            <label class="sr-only" for="question-answer">Ваш ответ</label>
+            <input id="question-answer" name="answer" placeholder="Напиши свой ответ..." maxlength="280" required>
+            <button class="soft-button" type="submit">Сохранить ответ</button>
+          </form>
+          <p class="answer-status" id="answer-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="little-things">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">little things about us</p>
+          <h2>Ваши маленькие «только мы поймём»</h2>
+          <p>Добавил известные детали из истории; настоящие внутренние шутки можно вписать в <code>insideJokes</code>.</p>
+        </div>
+        <div class="joke-list" id="joke-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="messages">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">our messages</p>
+          <h2>Сообщения, которые хочется перечитать</h2>
+          <p>Добавляй сюда личные сообщения только с разрешения автора. Сейчас цитат нет.</p>
+        </div>
+        <div class="feature-card">
+          <div class="empty-note" id="message-list">Здесь будет ваша коллекция приятных сообщений — когда появятся те, которыми можно поделиться.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="special-dates">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">special dates</p>
+          <h2>Даты, которые важны вам</h2>
+          <p>Добавь дату знакомства, начала отношений или другой важный день — они появятся в списке до закрытия вкладки. Даты никуда не отправляются.</p>
+        </div>
+        <form class="inline-form" id="special-date-form" style="margin-bottom:20px">
+          <label class="sr-only" for="special-date-name">Название даты</label>
+          <input id="special-date-name" placeholder="Например, день знакомства" maxlength="60" required>
+          <label class="sr-only" for="special-date-value">Дата</label>
+          <input id="special-date-value" type="date" required>
+          <button class="soft-button" type="submit">Добавить дату</button>
+        </form>
+        <div class="feature-card date-list" id="special-date-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="love">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">03 — things I love about you</p>
+          <h2>Немного добрых слов</h2>
+          <p>Каждый день — новое сообщение. Кнопка выбирает ещё одно из 40 добрых слов.</p>
+        </div>
+        <div class="compliment-box">
+          <div class="compliment-mark" aria-hidden="true">♡</div>
+          <p class="eyebrow" id="compliment-date"></p>
+          <p id="compliment" aria-live="polite">Ты умеешь делать обычные разговоры интересными.</p>
+          <button class="soft-button" id="compliment-button" type="button">Ещё один комплимент ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="facts">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">04 — facts about my favourite human ♡</p>
+          <h2>Факты про Агату</h2>
+          <p>Маленькие детали — тоже часть большой и прекрасной истории.</p>
+        </div>
+        <div class="facts">
+          <article class="fact">
+            <span class="fact-number">01 — EYES</span>
+            <h3>Невозможно не заметить</h3>
+            <p>У тебя невероятно красивые глаза. Тут даже не требуются длинные объяснения.</p>
+          </article>
+          <article class="fact">
+            <span class="fact-number">02 — YOUR OWN DETAIL</span>
+            <h3>Особенная именно ты</h3>
+            <p>На обеих ногах у тебя есть по два сросшихся пальца. Это просто одна из твоих особенностей — часть твоей уникальной истории.</p>
+          </article>
+          <article class="fact">
+            <span class="fact-number">03 — SPORT</span>
+            <h3>Agata's sport: загадка для Егора</h3>
+            <p>Ты занимаешься крутым спортом — а мне ещё предстоит вспомнить каким. Считай, это маленький квест.</p>
+          </article>
+          <article class="fact">
+            <span class="fact-number">04 — MAIN CHARACTER ENERGY</span>
+            <h3>У тебя своя атмосфера</h3>
+            <p>Даже обычные фотографии выглядят так, будто у них есть отдельная история.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="universe">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Agata's universe</p>
+          <h2>Целая вселенная — и это ты</h2>
+          <p>Пока только то, что уже известно. Любимые музыка, еда, фильмы и хобби можно добавить, когда вспомнишь.</p>
+        </div>
+        <div class="universe-grid">
+          <article class="universe-card">
+            <h3>Agata.exe</h3>
+            <p>Персонаж с главной ролью в собственной истории.</p>
+            <label>Доброта <span class="sr-only">высокая</span></label><div class="stat-line"><span style="width:92%"></span></div>
+            <label>Чувство юмора <span class="sr-only">высокое</span></label><div class="stat-line"><span style="width:88%"></span></div>
+            <label>Загадочность <span class="sr-only">высокая</span></label><div class="stat-line"><span style="width:95%"></span></div>
+            <label>Main character energy</label><div class="stat-line"><span style="width:100%"></span></div>
+          </article>
+          <article class="universe-card">
+            <h3>Если бы Агата была...</h3>
+            <div class="association">
+              <div><b>Цвет</b>мягкий розовый</div>
+              <div><b>Время</b>уютный вечер</div>
+              <div><b>Атмосфера</b>огни ночного города</div>
+              <div><b>Цветок</b>тот, который выберешь ты</div>
+            </div>
+            <p style="margin:14px 0 0">Это мои ассоциации, не факты о твоих любимых вещах ♡</p>
+          </article>
+          <article class="universe-card">
+            <h3>Интересы и любимое</h3>
+            <p>Спорт — пока загадка для Егора. Остальные любимые песни, блюда, фильмы и увлечения ждут своих названий.</p>
+            <div class="joke-list"><span class="joke-chip">спорт: уточнить</span><span class="joke-chip">песня: добавить</span><span class="joke-chip">еда: добавить</span><span class="joke-chip">фильм: добавить</span><span class="joke-chip">хобби: уточнить</span></div>
+          </article>
+        </div>
+        <div style="margin-top:30px">
+          <h3 class="section-heading" style="font:400 1.8rem var(--serif)">The little universe — звёзды ваших воспоминаний</h3>
+          <div class="starscape" id="starscape" aria-label="Нажми на звезду, чтобы открыть воспоминание">
+            <button class="constellation-star" style="left:14%;top:24%" type="button" data-star="Случайное знакомство во флуде по «Зайчику»" aria-label="Звезда: знакомство">✦</button>
+            <button class="constellation-star" style="left:43%;top:16%" type="button" data-star="Спустя время Егор снова написал Агате." aria-label="Звезда: снова встретились">✧</button>
+            <button class="constellation-star" style="left:73%;top:35%" type="button" data-star="Тот вечер, когда разговоры не хотелось заканчивать." aria-label="Звезда: тот вечер">✦</button>
+            <button class="constellation-star" style="left:28%;top:66%" type="button" data-star="Так началась ваша общая история." aria-label="Звезда: вы вместе">✧</button>
+            <button class="constellation-star" style="left:82%;top:72%" type="button" data-star="Следующую звезду добавите вместе — с вашим новым воспоминанием." aria-label="Звезда: будущее">✦</button>
+          </div>
+          <p class="constellation-status" id="constellation-status" aria-live="polite">Нажми на звезду, чтобы открыть её историю.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interact">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">little interactive things</p>
+          <h2>Выбери своё приключение</h2>
+          <p>Несколько маленьких сюрпризов для разных настроений.</p>
+        </div>
+
+        <div class="feature-card" style="margin-bottom:18px;text-align:center">
+          <h3>Love counter</h3>
+          <p>Укажи дату начала отношений — счётчик посчитает дни вместе. Дата не будет отправлена никуда.</p>
+          <form class="inline-form" id="counter-form">
+            <label for="relationship-date">Дата начала</label>
+            <input id="relationship-date" type="date">
+            <button class="soft-button" type="submit">Обновить счётчик</button>
+          </form>
+          <div class="love-counter" id="love-counter" aria-live="polite"></div>
+          <p class="status-message" id="counter-status"></p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Open when...</h3>
+            <p>Открой конверт под своё настроение.</p>
+            <div class="open-when">
+              <button class="soft-button open-note" type="button" data-open-note="sad"><span>💌</span>когда грустно</button>
+              <button class="soft-button open-note" type="button" data-open-note="miss"><span>✉</span>когда скучаешь</button>
+              <button class="soft-button open-note" type="button" data-open-note="smile"><span>💌</span>когда хочется улыбнуться</button>
+            </div>
+            <p class="status-message" id="open-note-output" aria-live="polite"></p>
+          </article>
+          <article class="feature-card">
+            <h3>Mood selector</h3>
+            <p>Выбери настроение — появится подходящее напоминание.</p>
+            <div class="inline-form">
+              <label class="sr-only" for="mood-select">Твоё настроение</label>
+              <select id="mood-select">
+                <option value="">Выбери настроение</option>
+                <option value="sad">Немного грустно</option>
+                <option value="tired">Устала</option>
+                <option value="happy">Радостно</option>
+                <option value="miss">Скучаю</option>
+              </select>
+              <button class="soft-button" id="mood-button" type="button">Подобрать слова</button>
+            </div>
+            <p class="status-message" id="mood-output" aria-live="polite"></p>
+          </article>
+          <article class="feature-card">
+            <h3>Scratch card</h3>
+            <p>Проведи пальцем или мышью по карточке и открой послание.</p>
+            <div class="scratch-wrap">
+              <div class="scratch-message">Ты — чья-то очень любимая причина улыбнуться ♡</div>
+              <canvas id="scratch-canvas" aria-label="Сотри верхний слой, чтобы увидеть послание"></canvas>
+            </div>
+            <button class="soft-button" id="scratch-reset" type="button">Закрыть карточку снова</button>
+          </article>
+          <article class="feature-card">
+            <h3>Choose your surprise</h3>
+            <p>Выбери коробочку — в каждой маленькое послание.</p>
+            <div class="gift-grid">
+              <button class="soft-button gift-button" type="button" data-gift="Ты заслуживаешь сегодня чего-то приятного. ♡"><span>🎁</span><small>Подарок 1</small></button>
+              <button class="soft-button gift-button" type="button" data-gift="Пусть этот момент будет маленьким поводом улыбнуться. ✨"><span>🎀</span><small>Подарок 2</small></button>
+              <button class="soft-button gift-button" type="button" data-gift="Обнимаю на расстоянии — крепко-крепко. ♡"><span>💝</span><small>Подарок 3</small></button>
+            </div>
+            <p class="gift-reveal" id="gift-reveal" aria-live="polite"></p>
+          </article>
+          <article class="feature-card">
+            <h3>Mini quiz: насколько хорошо Егор знает Агату?</h3>
+            <p>Какой спорт любит Агата?</p>
+            <div class="quiz-options" role="group" aria-label="Варианты ответа">
+              <button class="soft-button quiz-option" type="button" data-quiz="wrong">Теннис</button>
+              <button class="soft-button quiz-option" type="button" data-quiz="right">Это пока загадка</button>
+              <button class="soft-button quiz-option" type="button" data-quiz="wrong">Фигурное катание</button>
+            </div>
+            <p class="status-message" id="quiz-output" aria-live="polite"></p>
+          </article>
+          <article class="feature-card">
+            <h3>Time capsule — письмо в будущее</h3>
+            <p>Выбери дату открытия. Для честной игры не меняйте системную дату; эта локальная страница не может надёжно запереть письмо.</p>
+            <form class="inline-form" id="capsule-form">
+              <label for="capsule-date">Открыть после</label>
+              <input id="capsule-date" type="date">
+              <button class="soft-button" type="submit">Проверить капсулу</button>
+            </form>
+            <p class="status-message" id="capsule-output" aria-live="polite">Сначала выбери дату открытия.</p>
+          </article>
+        </div>
+
+        <div class="feature-card secret-panel">
+          <h3>Secret code</h3>
+          <p>Введи ваш особенный код, чтобы открыть маленькое послание. Это игровая секретность, а не защита личных данных.</p>
+          <form class="inline-form" id="secret-form">
+            <label class="sr-only" for="secret-code">Секретный код</label>
+            <input id="secret-code" type="password" autocomplete="off" placeholder="секретный код" required>
+            <button class="soft-button" type="submit">Открыть</button>
+          </form>
+          <p class="status-message" id="secret-status" aria-live="polite"></p>
+          <article class="secret-content" id="secret-page" hidden>
+            <p class="eyebrow">a tiny secret for you</p>
+            <h3>Если ты нашла эту страничку...</h3>
+            <p>Это ещё одно маленькое напоминание: ты очень дорога мне. Спасибо, что ты есть. ♡</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">05 — a letter for you</p>
+          <h2>Письмо для тебя</h2>
+          <p>Маленькое письмо, которое можно открыть в любой момент.</p>
+        </div>
+        <div class="letter-wrap">
+          <div class="envelope" aria-hidden="true">💌</div>
+          <button class="button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">Открыть конверт ♡</button>
+          <article class="letter" id="letter-content" hidden>
+            <h3>Агата ♡</h3>
+            <p>Я хотел сделать для тебя что-то немного необычное. Не просто написать очередное сообщение, а создать маленькое место, в котором собраны фотографии, воспоминания и слова, которые иногда сложно сказать обычным сообщением.</p>
+            <p>Забавно вспоминать, что мы познакомились больше года назад во флуде по «Зайчику». Тогда это было просто знакомство, которое в какой-то момент потерялось вместе с флудом. Но спустя год я снова написал тебе, и буквально в первый же вечер понял, насколько нам легко друг с другом.</p>
+            <p>Иногда удивительно, как случайности могут приводить к таким приятным событиям. Мы могли бы так и не начать общаться снова, но всё получилось именно так.</p>
+            <p>Мне хочется, чтобы ты знала, насколько ты замечательная. У тебя красивые глаза, интересная личность, свой стиль, свои увлечения и множество маленьких деталей, из которых складывается именно ты.</p>
+            <p>Этот сайт — просто маленький подарок. Здесь собраны фотографии, смешные моменты, воспоминания и комплименты. И пусть он будет напоминанием о том, что есть человек, которому ты очень дорога.</p>
+            <p class="signature">♡ — Егор</p>
+          </article>
+          <div class="hug-area">
+            <div class="hug-stage" id="hug-stage" aria-hidden="true"></div>
+            <button class="soft-button" id="hug-button" type="button">Обнять Агату ♡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="photo-dialog" aria-label="Просмотр фотографии">
+    <div class="dialog-bar">
+      <p class="memory-note" id="photo-caption"></p>
+      <button class="soft-button" id="photo-close" type="button">Закрыть ✕</button>
+    </div>
+    <img id="dialog-image" alt="">
+  </dialog>
+
+  <footer>
+    <div class="wrap">made with <span>♥</span> by Egor · for Agata
+      <span class="footer-date">This website is a little piece of my heart ♡</span>
+      <span class="footer-date">created 1 December 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      relationshipStartDate: "",
+      secretCode: "AGATA",
+      timeCapsuleDate: "",
+      playlist: [],
+      specialDates: [],
+      insideJokes: [
+        "Флуд по игре «Зайчик» — оттуда началась ваша история.",
+        "«Какой же спорт у Агаты?» — загадка для Егора."
+      ],
+      memories: [
+        {
+          date: "Больше года назад · точную дату можно добавить",
+          title: "Знакомство во флуде",
+          front: "Флуд по игре «Зайчик» — начало этой истории.",
+          back: "Тогда это было просто знакомство. Кто бы мог подумать, что вы ещё найдёте друг друга?"
+        },
+        {
+          date: "Примерно год спустя · дата неизвестна",
+          title: "Сообщение снова",
+          front: "Егор написал Агате спустя время.",
+          back: "Иногда одна короткая фраза открывает дверь в целую новую главу."
+        },
+        {
+          date: "Тот самый вечер · дату можно вписать",
+          title: "Разговор без конца",
+          front: "Вы поняли, как легко вам вместе.",
+          back: "Разговоры не хотелось заканчивать — и это стало чем-то большим."
+        },
+        {
+          date: "Начало отношений · добавить дату",
+          title: "Теперь — мы",
+          front: "Знакомство стало вашей общей историей.",
+          back: "Эта карточка ждёт точную дату и ещё много новых воспоминаний."
+        }
+      ]
+    };
+
+    const compliments = [
+      "Ты умеешь делать обычные разговоры интересными.",
+      "Мне нравится твоя индивидуальность — ты по-настоящему неповторимая.",
+      "Ты умеешь быть одновременно забавной и серьёзной.",
+      "Ты оставляешь после общения очень приятное настроение.",
+      "Тебе не нужно быть идеальной, чтобы быть прекрасным человеком.",
+      "У тебя свой стиль, и он очень тебе подходит.",
+      "Ты умеешь удивлять даже в самых обычных разговорах.",
+      "Твои фотографии сохраняют моменты, которые хочется пересматривать.",
+      "Ты заслуживаешь добрых слов — и в хорошие, и в трудные дни.",
+      "Ты интересный человек, которого хочется узнавать дальше.",
+      "Ты очень красивая, и дело не только во внешности.",
+      "Мне нравится, что ты умеешь оставаться собой.",
+      "Ты можешь быть очень милой, даже не пытаясь.",
+      "В тебе есть своя история, и она делает тебя особенной.",
+      "Ты умеешь создавать настроение даже через сообщения.",
+      "Ты — Агата, и это уже отдельный повод для комплимента.",
+      "У тебя удивительно красивые глаза.",
+      "С тобой даже простая переписка становится особенным моментом.",
+      "Ты умеешь быть настоящей — и это очень ценно.",
+      "В твоих фотографиях всегда есть настроение.",
+      "Ты заслуживаешь заботы просто потому, что ты есть.",
+      "Ты умеешь сделать день чуточку светлее.",
+      "Твоя улыбка — отличный повод улыбнуться в ответ.",
+      "Мне нравится узнавать новые маленькие факты о тебе.",
+      "Ты не обязана ни с кем себя сравнивать.",
+      "Твоя непохожесть — одна из твоих самых красивых черт.",
+      "Ты умеешь превращать случайные моменты в воспоминания.",
+      "Мне нравится твой взгляд на вещи.",
+      "Ты можешь быть нежной и сильной одновременно.",
+      "У тебя есть талант быть собой — и это прекрасно.",
+      "Рядом с тобой хочется говорить искренне.",
+      "Ты заслуживаешь дней, в которых много поводов для радости.",
+      "Твой характер интереснее любой идеальной картинки.",
+      "Ты умеешь удивлять одним сообщением.",
+      "Тебе не нужно ничего доказывать, чтобы быть важной.",
+      "Ты делаешь этот мир чуточку уютнее.",
+      "Мне нравится, что у тебя есть свои мечты и интересы.",
+      "Даже маленькие детали в тебе складываются в целую вселенную.",
+      "Ты — человек, которого хочется беречь.",
+      "Я рад, что однажды снова написал тебе."
+    ];
+
+    const reasons = [
+      "Ты умеешь оставаться собой.",
+      "У тебя красивые, выразительные глаза.",
+      "С тобой легко начать разговор.",
+      "Ты умеешь делать переписку интересной.",
+      "У тебя есть собственный стиль.",
+      "Ты не похожа ни на кого другого.",
+      "Твои фотографии хранят настроение момента.",
+      "Ты умеешь быть смешной в самый нужный момент.",
+      "С тобой хочется узнавать друг друга дальше.",
+      "Ты заслуживаешь добрых слов каждый день.",
+      "Ты умеешь удивлять.",
+      "В тебе есть своя особенная атмосфера.",
+      "Ты можешь быть одновременно серьёзной и забавной.",
+      "Даже обычный вечер с тобой становится воспоминанием.",
+      "Ты не обязана быть идеальной, чтобы быть прекрасной.",
+      "Ты умеешь создавать уют даже через сообщения.",
+      "Ты — это целая история, а не только красивая фотография.",
+      "Мне интересны твои мысли.",
+      "Ты заслуживаешь заботы и внимания.",
+      "Ты умеешь быть искренней.",
+      "Твоя улыбка может изменить настроение дня.",
+      "Ты оставляешь после общения приятное чувство.",
+      "Ты можешь быть нежной и смелой.",
+      "Твоя индивидуальность не нуждается в сравнении.",
+      "Ты умеешь превращать мелочи в милые моменты.",
+      "Мне нравится твой взгляд на мир.",
+      "У тебя есть увлечения и своя жизнь.",
+      "Ты умеешь быть собой без лишних объяснений.",
+      "Твои слова хочется перечитывать.",
+      "Ты заслуживаешь пространства для своих мечтаний.",
+      "Ты умеешь поддержать разговор.",
+      "В тебе есть место и лёгкости, и глубине.",
+      "Ты можешь сделать день особенным одним сообщением.",
+      "Мне нравится узнавать о тебе что-то новое.",
+      "Ты достойна любви не за достижения, а просто так.",
+      "Ты умеешь быть настоящей.",
+      "В твоей истории есть место неожиданным поворотам.",
+      "Ты оставляешь свой след в памяти.",
+      "Мне нравится, что ты — именно ты.",
+      "Ты умеешь быть внимательной к важным мелочам.",
+      "Твой смех — отдельный повод для радости.",
+      "Ты заслуживаешь бережного отношения.",
+      "Ты не должна подстраиваться под чужие ожидания.",
+      "С тобой можно делиться простыми моментами.",
+      "Ты умеешь придавать обычному дню настроение.",
+      "Твоя любознательность делает тебя ещё интереснее.",
+      "Ты можешь вдохновлять, просто оставаясь собой.",
+      "У тебя есть право на отдых и тихие дни.",
+      "Ты умеешь быть удивительной без всяких усилий.",
+      "Мне дорого то, что мы снова начали общаться.",
+      "Ты — не набор качеств, а неповторимый человек.",
+      "Твои мечты заслуживают внимания.",
+      "Ты можешь менять мнение и выбирать себя.",
+      "Мне нравится твоя способность быть разной.",
+      "Ты достойна слышать хорошие слова вслух.",
+      "Ты умеешь делать разговоры живыми.",
+      "Твои маленькие особенности — часть твоей истории.",
+      "Ты заслуживаешь людей, рядом с которыми спокойно.",
+      "Ты можешь быть собой и при этом меняться.",
+      "В тебе есть своя магия повседневности.",
+      "Ты умеешь быть интересной без попыток впечатлить.",
+      "Твои идеи заслуживают того, чтобы их услышали.",
+      "Ты можешь попросить о поддержке, когда она нужна.",
+      "Мне нравится, что у нашей истории есть продолжение.",
+      "Ты даришь людям поводы улыбнуться.",
+      "Ты заслуживаешь времени на то, что любишь.",
+      "Ты умеешь удивительно сочетать разные стороны себя.",
+      "Тебе не нужно заслуживать право быть любимой.",
+      "Ты — больше, чем один трудный день.",
+      "Ты умеешь замечать красивые детали.",
+      "Твоя индивидуальность — не недостаток, а твоя сила.",
+      "Ты можешь гордиться тем, кем становишься.",
+      "Мне нравится, что у тебя есть собственные интересы.",
+      "Ты достойна терпения и понимания.",
+      "Твои чувства имеют значение.",
+      "Ты умеешь быть милой по-своему.",
+      "Ты можешь сказать «нет» и сохранить свою доброту.",
+      "С тобой связаны тёплые воспоминания.",
+      "Ты заслуживаешь не только больших, но и маленьких радостей.",
+      "Ты умеешь создавать истории из случайных встреч.",
+      "Мне интересно, что ты выберешь завтра.",
+      "Твоя ценность не зависит от чужого мнения.",
+      "Ты можешь быть сильной и всё равно нуждаться в поддержке.",
+      "Ты делаешь этот альбом особенным просто тем, что он о тебе.",
+      "Ты умеешь оставаться важной даже на расстоянии.",
+      "Ты заслуживаешь искренних отношений.",
+      "Ты можешь открывать новые стороны себя в своём темпе.",
+      "Мне нравится наша общая история — со всеми её главами.",
+      "Ты не обязана всегда быть в хорошем настроении.",
+      "Ты умеешь быть запоминающейся.",
+      "Твои маленькие привычки тоже могут быть любимыми.",
+      "Ты заслуживаешь чувствовать себя в безопасности.",
+      "Ты можешь радоваться своим успехам, даже небольшим.",
+      "Ты — человек, а не чей-то список ожиданий.",
+      "У тебя есть право на собственные мечты.",
+      "Мне нравится, что случайное сообщение привело к тебе.",
+      "Ты делаешь мир вокруг немного более личным.",
+      "Твоё присутствие делает эту историю теплее.",
+      "Ты достойна любви, уважения и нежности.",
+      "Ты — Агата. Этого уже достаточно."
+    ];
+
+    const today = new Date();
+    const dateStamp = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+    const dayIndex = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+    const randomItem = items => items[Math.floor(Math.random() * items.length)];
+
+    const complimentText = document.querySelector("#compliment");
+    const complimentButton = document.querySelector("#compliment-button");
+    const complimentDate = document.querySelector("#compliment-date");
+    let previousCompliment = -1;
+    complimentDate.textContent = `комплимент на ${new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(today)}`;
+    complimentText.textContent = compliments[((dayIndex % compliments.length) + compliments.length) % compliments.length];
+    complimentButton.addEventListener("click", () => {
+      let next = Math.floor(Math.random() * compliments.length);
+      if (compliments.length > 1 && next === previousCompliment) next = (next + 1) % compliments.length;
+      previousCompliment = next;
+      complimentText.textContent = compliments[next];
+    });
+
+    const memoryList = document.querySelector("#memory-list");
+    const renderMemory = memory => {
+      const card = document.createElement("button");
+      card.className = "memory-card";
+      card.type = "button";
+      card.setAttribute("aria-pressed", "false");
+      card.innerHTML = `<span class="memory-front"><span class="memory-date"></span><h3></h3><span></span></span><span class="memory-back"></span>`;
+      card.querySelector(".memory-date").textContent = memory.date;
+      card.querySelector(".memory-front h3").textContent = memory.title;
+      card.querySelector(".memory-front > span:last-child").textContent = memory.front;
+      card.querySelector(".memory-back").textContent = memory.back;
+      card.addEventListener("click", () => {
+        const flipped = card.classList.toggle("flipped");
+        card.setAttribute("aria-pressed", String(flipped));
+      });
+      memoryList.append(card);
+    };
+    CONFIG.memories.forEach(renderMemory);
+    document.querySelector("#memory-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const title = document.querySelector("#memory-title").value.trim();
+      const dateValue = document.querySelector("#memory-date").value;
+      const detail = document.querySelector("#memory-detail").value.trim();
+      if (!title || !dateValue || !detail) return;
+      const date = new Date(`${dateValue}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return;
+      const memory = {
+        date: new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(date),
+        title,
+        front: detail,
+        back: "Ещё одно воспоминание, которое теперь принадлежит вашей истории. ♡"
+      };
+      CONFIG.memories.push(memory);
+      renderMemory(memory);
+      event.target.reset();
+    });
+    document.querySelector("#random-memory-button").addEventListener("click", () => {
+      const memory = randomItem(CONFIG.memories);
+      document.querySelector("#random-memory-output").textContent = `${memory.title}: ${memory.back}`;
+    });
+
+    const trackList = document.querySelector("#track-list");
+    if (CONFIG.playlist.length === 0) {
+      trackList.innerHTML = '<div class="empty-note">Плейлист пока пуст. Добавь название, исполнителя и ссылку на песню в CONFIG.playlist — и трек появится здесь.</div>';
+    } else {
+      CONFIG.playlist.forEach(track => {
+        const row = document.createElement("div");
+        row.className = "track";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        const artist = document.createElement("small");
+        title.textContent = track.title;
+        artist.textContent = track.artist;
+        info.append(title, artist);
+        row.append(info);
+        if (track.url) {
+          const link = document.createElement("a");
+          link.className = "soft-button";
+          link.href = track.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Слушать ♫";
+          row.append(link);
+        }
+        trackList.append(row);
+      });
+    }
+
+    const reasonList = document.querySelector("#reason-list");
+    reasons.forEach((reason, index) => {
+      const card = document.createElement("article");
+      card.className = "reason-card";
+      const number = document.createElement("span");
+      number.textContent = String(index + 1).padStart(2, "0");
+      card.append(number, document.createTextNode(reason));
+      reasonList.append(card);
+    });
+    const showReasonsButton = document.querySelector("#show-reasons-button");
+    showReasonsButton.addEventListener("click", () => {
+      const show = reasonList.hidden;
+      reasonList.hidden = !show;
+      showReasonsButton.setAttribute("aria-expanded", String(show));
+      showReasonsButton.textContent = show ? "Свернуть список ♡" : "Показать все 100 ♡";
+    });
+    document.querySelector("#one-reason-button").addEventListener("click", () => {
+      document.querySelector("#one-reason-output").textContent = randomItem(reasons);
+    });
+
+    const dailyQuestions = [
+      "Какое маленькое событие сегодня сделало бы тебя счастливее?",
+      "Какое место ты хотела бы однажды увидеть?",
+      "Какая песня лучше всего подходит твоему настроению сейчас?",
+      "Какое воспоминание всегда вызывает у тебя улыбку?",
+      "Если бы у нас был свободный вечер, как бы ты хотела его провести?",
+      "Какой фильм или сериал ты можешь пересматривать?",
+      "Что помогает тебе почувствовать себя спокойно?",
+      "Какую новую вещь тебе хотелось бы попробовать?",
+      "Какой самый уютный день ты можешь представить?",
+      "Какой комплимент тебе особенно приятно слышать?",
+      "Что из простых вещей ты хотела бы сделать на этой неделе?",
+      "Какой цвет лучше всего описывает твоё настроение сегодня?"
+    ];
+    const questionIndex = ((dayIndex % dailyQuestions.length) + dailyQuestions.length) % dailyQuestions.length;
+    document.querySelector("#question-date").textContent = `вопрос на ${new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(today)}`;
+    document.querySelector("#daily-question").textContent = dailyQuestions[questionIndex];
+    document.querySelector("#question-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const answer = document.querySelector("#question-answer").value.trim();
+      if (!answer) return;
+      document.querySelector("#answer-status").textContent = "Ответ остался в этой вкладке — поделитесь им друг с другом ♡";
+    });
+
+    const jokeList = document.querySelector("#joke-list");
+    CONFIG.insideJokes.forEach(joke => {
+      const chip = document.createElement("span");
+      chip.className = "joke-chip";
+      chip.textContent = joke;
+      jokeList.append(chip);
+    });
+
+    const specialDateList = document.querySelector("#special-date-list");
+    if (CONFIG.specialDates.length === 0) {
+      specialDateList.innerHTML = '<div class="empty-note">Пока нет дат — добавь первую в форме выше.</div>';
+    } else {
+      CONFIG.specialDates.forEach(entry => {
+        const row = document.createElement("div");
+        row.className = "date-row";
+        const name = document.createElement("strong");
+        const date = document.createElement("time");
+        name.textContent = entry.name;
+        date.dateTime = entry.date;
+        date.textContent = new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(new Date(`${entry.date}T00:00:00`));
+        row.append(name, date);
+        specialDateList.append(row);
+      });
+    }
+    document.querySelector("#special-date-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const nameValue = document.querySelector("#special-date-name").value.trim();
+      const dateValue = document.querySelector("#special-date-value").value;
+      if (!nameValue || !dateValue) return;
+      const dateObject = new Date(`${dateValue}T00:00:00`);
+      if (Number.isNaN(dateObject.getTime())) return;
+      const emptyNote = specialDateList.querySelector(".empty-note");
+      if (emptyNote) emptyNote.remove();
+      const row = document.createElement("div");
+      row.className = "date-row";
+      const name = document.createElement("strong");
+      const date = document.createElement("time");
+      name.textContent = nameValue;
+      date.dateTime = dateValue;
+      date.textContent = new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(dateObject);
+      row.append(name, date);
+      specialDateList.append(row);
+      CONFIG.specialDates.push({ name: nameValue, date: dateValue });
+      event.target.reset();
+    });
+
+    document.querySelectorAll(".category-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        document.querySelectorAll(".category-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        document.querySelectorAll(".gallery .polaroid").forEach(card => {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+        });
+      });
+    });
+
+    const photoDialog = document.querySelector("#photo-dialog");
+    const dialogImage = document.querySelector("#dialog-image");
+    document.querySelectorAll(".gallery img").forEach(image => {
+      const openPhoto = () => {
+        dialogImage.src = image.src;
+        dialogImage.alt = image.alt;
+        document.querySelector("#photo-caption").textContent = image.closest(".polaroid").querySelector("h3").textContent;
+        photoDialog.showModal();
+      };
+      image.addEventListener("click", openPhoto);
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPhoto();
+        }
+      });
+    });
+    document.querySelector("#photo-close").addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("click", event => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+
+    const counterForm = document.querySelector("#counter-form");
+    const dateInput = document.querySelector("#relationship-date");
+    const counterOutput = document.querySelector("#love-counter");
+    const counterStatus = document.querySelector("#counter-status");
+    if (CONFIG.relationshipStartDate) dateInput.value = CONFIG.relationshipStartDate;
+    const updateCounter = startDate => {
+      const start = new Date(`${startDate}T00:00:00`);
+      const now = new Date();
+      start.setHours(0, 0, 0, 0);
+      now.setHours(0, 0, 0, 0);
+      if (Number.isNaN(start.getTime()) || start > now) {
+        counterOutput.textContent = "";
+        counterStatus.textContent = "Укажи корректную дату начала — сегодня или раньше.";
+        return;
+      }
+      const days = Math.floor((now - start) / 86400000);
+      counterOutput.innerHTML = `<div class="counter-unit"><strong>${days}</strong>дней вместе</div>`;
+      counterStatus.textContent = "Счётчик обновлён на сегодняшнюю дату.";
+    };
+    if (CONFIG.relationshipStartDate) updateCounter(CONFIG.relationshipStartDate);
+    else counterStatus.textContent = "Укажи дату начала отношений, чтобы запустить счётчик.";
+    counterForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (dateInput.value) updateCounter(dateInput.value);
+      else counterStatus.textContent = "Сначала выбери дату начала.";
+    });
+
+    const openNotes = {
+      sad: "Тебе не нужно справляться со всем сразу. Сделай один маленький шаг, а я мысленно рядом. ♡",
+      miss: "Даже если мы не рядом сейчас, ты всё равно занимаешь важное место в моих мыслях.",
+      smile: "Напоминание: ты прекрасна, а эта страничка существует только потому, что ты есть. Улыбнись? ♡"
+    };
+    document.querySelectorAll(".open-note").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector("#open-note-output").textContent = openNotes[button.dataset.openNote];
+      });
+    });
+    const moodNotes = {
+      sad: "Пусть сегодня будет можно погрустить и не торопить себя. Ты не одна. ♡",
+      tired: "Можно отдохнуть и отложить всё, что не срочно. Тебе не нужно заслуживать отдых.",
+      happy: "Сохрани это чувство в маленькую капсулу памяти — ты заслужила такую радость!",
+      miss: "Отправляю тебе виртуальное объятие. Наша история всё равно рядом."
+    };
+    document.querySelector("#mood-button").addEventListener("click", () => {
+      const mood = document.querySelector("#mood-select").value;
+      document.querySelector("#mood-output").textContent = mood ? moodNotes[mood] : "Сначала выбери настроение.";
+    });
+
+    const scratchCanvas = document.querySelector("#scratch-canvas");
+    const scratchContext = scratchCanvas.getContext("2d");
+    let scratchActive = false;
+    let scratchMarks = 0;
+    const drawScratchLayer = () => {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      scratchCanvas.width = Math.max(1, Math.round(rect.width * ratio));
+      scratchCanvas.height = Math.max(1, Math.round(rect.height * ratio));
+      scratchContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      scratchContext.globalCompositeOperation = "source-over";
+      const gradient = scratchContext.createLinearGradient(0, 0, rect.width, rect.height);
+      gradient.addColorStop(0, "#ddb6cb");
+      gradient.addColorStop(1, "#bd9acb");
+      scratchContext.fillStyle = gradient;
+      scratchContext.fillRect(0, 0, rect.width, rect.height);
+      scratchContext.fillStyle = "#fff8fc";
+      scratchContext.font = "16px sans-serif";
+      scratchContext.textAlign = "center";
+      scratchContext.fillText("♡ сотри здесь ♡", rect.width / 2, rect.height / 2 + 5);
+      scratchContext.globalCompositeOperation = "destination-out";
+      scratchMarks = 0;
+      scratchCanvas.hidden = false;
+    };
+    const scratchAt = event => {
+      if (!scratchActive || scratchCanvas.hidden) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      scratchContext.beginPath();
+      scratchContext.arc(x, y, 23, 0, Math.PI * 2);
+      scratchContext.fill();
+      scratchMarks += 1;
+      if (scratchMarks > 25) scratchCanvas.hidden = true;
+    };
+    scratchCanvas.addEventListener("pointerdown", event => {
+      scratchActive = true;
+      scratchCanvas.setPointerCapture(event.pointerId);
+      scratchAt(event);
+    });
+    scratchCanvas.addEventListener("pointermove", scratchAt);
+    scratchCanvas.addEventListener("pointerup", () => { scratchActive = false; });
+    scratchCanvas.addEventListener("pointercancel", () => { scratchActive = false; });
+    window.addEventListener("resize", drawScratchLayer);
+    drawScratchLayer();
+    document.querySelector("#scratch-reset").addEventListener("click", drawScratchLayer);
+
+    document.querySelectorAll(".gift-button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".gift-button").forEach(gift => gift.classList.toggle("opened", gift === button));
+        document.querySelector("#gift-reveal").textContent = button.dataset.gift;
+      });
+    });
+    document.querySelectorAll(".quiz-option").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".quiz-option").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+        document.querySelector("#quiz-output").textContent = button.dataset.quiz === "right"
+          ? "Пока это загадка — но теперь у Егора есть шанс уточнить ответ ♡"
+          : "Почти! В этом сайте пока отмечено, что спорт — загадка для Егора.";
+      });
+    });
+
+    document.querySelectorAll(".constellation-star").forEach(star => {
+      star.addEventListener("click", () => {
+        document.querySelector("#constellation-status").textContent = star.dataset.star;
+      });
+    });
+
+    const capsuleDate = document.querySelector("#capsule-date");
+    if (CONFIG.timeCapsuleDate) capsuleDate.value = CONFIG.timeCapsuleDate;
+    document.querySelector("#capsule-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const output = document.querySelector("#capsule-output");
+      if (!capsuleDate.value) {
+        output.textContent = "Сначала выбери дату открытия.";
+        return;
+      }
+      const unlockDate = new Date(`${capsuleDate.value}T00:00:00`);
+      const todayDate = new Date();
+      todayDate.setHours(0, 0, 0, 0);
+      if (Number.isNaN(unlockDate.getTime())) {
+        output.textContent = "Не получилось прочитать дату — выбери её ещё раз.";
+      } else if (unlockDate > todayDate) {
+        output.textContent = `Капсула откроется ${new Intl.DateTimeFormat("ru", { dateStyle: "long" }).format(unlockDate)}.`;
+      } else {
+        output.textContent = "Капсула открыта: пусть через год ты вспомнишь, сколько хорошего уже случилось. ♡";
+      }
+    });
+
+    document.querySelector("#secret-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const enteredCode = document.querySelector("#secret-code").value.trim().toLocaleUpperCase("ru");
+      const secretPage = document.querySelector("#secret-page");
+      const secretStatus = document.querySelector("#secret-status");
+      if (enteredCode === CONFIG.secretCode.toLocaleUpperCase("ru")) {
+        secretPage.hidden = false;
+        secretStatus.textContent = "Код подошёл ♡";
+        document.querySelector("#secret-code").value = "";
+      } else {
+        secretStatus.textContent = "Код не подошёл — попробуй ещё раз.";
+      }
+    });
+
+    const letterButton = document.querySelector("#letter-button");
+    const letterContent = document.querySelector("#letter-content");
+    letterButton.addEventListener("click", () => {
+      const isOpening = letterContent.hidden;
+      letterContent.hidden = !isOpening;
+      letterButton.setAttribute("aria-expanded", String(isOpening));
+      letterButton.textContent = isOpening ? "Закрыть письмо ♡" : "Открыть конверт ♡";
+      if (isOpening) letterContent.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    const hugButton = document.querySelector("#hug-button");
+    const hugStage = document.querySelector("#hug-stage");
+    hugButton.addEventListener("click", () => {
+      for (let i = 0; i < 7; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "heart-pop";
+        heart.textContent = i % 2 ? "♡" : "♥";
+        heart.style.setProperty("--drift", `${(i - 3) * 28}px`);
+        heart.style.animationDelay = `${i * 45}ms`;
+        hugStage.append(heart);
+        window.setTimeout(() => heart.remove(), 1700);
+      }
+    });
+    document.addEventListener("click", event => {
+      if (event.target.closest("button, a, input, select, textarea, img, summary")) return;
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = "♡";
+      heart.style.left = `${event.clientX - 10}px`;
+      heart.style.top = `${event.clientY - 10}px`;
+      document.body.append(heart);
+      window.setTimeout(() => heart.remove(), 1500);
+    });
+  </script>
+</body>
+</html>
